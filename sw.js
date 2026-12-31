@@ -1,4 +1,4 @@
-const CACHE = 'veil-file-pwa-v2.1.3';
+const CACHE = 'veil-file-pwa-v2.1.4';
 const ASSETS = ['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-512-maskable.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));

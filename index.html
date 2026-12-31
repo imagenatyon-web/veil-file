@@ -267,6 +267,7 @@ button.negative .btn-sub{color:#d99a8a}
 .member-main{display:flex;align-items:center;gap:9px}
 .member-main input{flex:1;min-width:0;padding:10px;min-height:44px}
 .member-main .mname{flex:1;min-width:0;overflow-wrap:anywhere}
+.member-main .small-btn{flex:0 0 auto;padding:0 10px}
 .member-order{display:flex;align-items:center;gap:8px;margin-top:9px}
 .member-order .order-label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--dim);white-space:nowrap}
 .member-order .small-btn{flex:1;min-height:44px;font-size:15px}
@@ -389,7 +390,7 @@ textarea:focus{border-color:var(--lime);box-shadow:0 0 0 1px #c7f36b44}
   <div class="brand"><span class="dot"></span>VEIL <b>FILE</b></div>
   <div class="head-right">
     <button id="soundBtn" type="button" aria-pressed="true">SOUND ON</button>
-    <div class="version">v2.1.3</div>
+    <div class="version">v2.1.4</div>
   </div>
 </header>
 
@@ -418,7 +419,7 @@ textarea:focus{border-color:var(--lime);box-shadow:0 0 0 1px #c7f36b44}
     <h3>GAME SETUP</h3>
     <label>PLAYERS ／ 参加メンバー（<span id="homeCount">5</span>人）</label>
     <div id="homePlayers"></div>
-    <button class="ghost" type="button" id="homeMembersBtn" onclick="openMembers('home')"><span class="btn-main">メンバーを編集</span><span class="btn-sub">追加・離脱・復帰</span></button>
+    <button class="ghost" type="button" id="homeMembersBtn" onclick="openMembers('home')"><span class="btn-main">メンバーを編集</span><span class="btn-sub">追加・離脱・復帰・削除</span></button>
 
     <label>DIFFICULTY ／ 難易度</label>
     <div class="diff-grid" id="diffGrid"></div>
@@ -599,7 +600,7 @@ textarea:focus{border-color:var(--lime);box-shadow:0 0 0 1px #c7f36b44}
     <div class="points-line" id="soloPoints"></div>
   </div>
   <button class="primary replayBtn" type="button" onclick="toSetup()"><span class="btn-main">同じメンバーでもう一度</span><span class="btn-sub">メンバー確認へ（順番・離脱・復帰）</span></button>
-  <button class="ghost" type="button" onclick="openMembers('solo')"><span class="btn-main">メンバーを編集</span><span class="btn-sub">追加・離脱・復帰</span></button>
+  <button class="ghost" type="button" onclick="openMembers('solo')"><span class="btn-main">メンバーを編集</span><span class="btn-sub">追加・離脱・復帰・削除</span></button>
   <button class="ghost" type="button" onclick="openStats('solo')"><span class="btn-main">このセッションの成績を見る</span></button>
   <button class="ghost" type="button" onclick="backHome()">ホームへ戻る</button>
 </section>
@@ -660,7 +661,7 @@ textarea:focus{border-color:var(--lime);box-shadow:0 0 0 1px #c7f36b44}
   <button class="primary" type="button" id="revealInsiderBtn" onclick="revealInsider()">MOLEを発表</button>
   <div id="resultActions" class="hidden">
     <button class="primary replayBtn" type="button" onclick="toSetup()"><span class="btn-main">同じメンバーでもう一度</span><span class="btn-sub">メンバー確認へ（順番・離脱・復帰）</span></button>
-    <button class="ghost" type="button" onclick="openMembers('result')"><span class="btn-main">メンバーを編集</span><span class="btn-sub">追加・離脱・復帰</span></button>
+    <button class="ghost" type="button" onclick="openMembers('result')"><span class="btn-main">メンバーを編集</span><span class="btn-sub">追加・離脱・復帰・削除</span></button>
     <button class="ghost" type="button" onclick="openStats('result')"><span class="btn-main">このセッションの成績を見る</span></button>
     <button class="ghost" type="button" onclick="backHome()">ホームへ戻る</button>
   </div>
@@ -670,7 +671,7 @@ textarea:focus{border-color:var(--lime);box-shadow:0 0 0 1px #c7f36b44}
 <section id="members" class="hidden">
   <div class="eyebrow">MEMBERS</div>
   <h2>メンバーを編集</h2>
-  <p>次のゲームから反映されます。3〜8人でプレイできます。抜けた人のこのセッションでの点数と履歴は消えず、復帰すれば点数を引き継ぎます。名前を変えても同一人物として成績が引き継がれます。<br>役職を配る順番は、ゲーム開始前の<strong style="color:var(--lime)">メンバー確認画面</strong>でドラッグして変更できます。</p>
+  <p>次のゲームから反映されます。3〜8人でプレイできます。抜けた人のこのセッションでの点数と履歴は消えず、復帰すれば点数を引き継ぎます。名前を変えると、過去の対戦履歴・ランキング・結果表示にもすべて新しい名前が反映されます。<br>まだ一度もゲームに参加していないメンバーは「削除」で消せます。一度でも参加したメンバーは、記録を守るため削除できません（離脱のみ）。<br>役職を配る順番は、ゲーム開始前の<strong style="color:var(--lime)">メンバー確認画面</strong>でドラッグして変更できます。</p>
   <div class="card">
     <h3>現在のメンバー（<span id="activeCount">0</span>人）</h3>
     <div id="activeMembers"></div>
@@ -745,7 +746,7 @@ textarea:focus{border-color:var(--lime);box-shadow:0 0 0 1px #c7f36b44}
   <button class="primary" type="button" onclick="closeStats()">戻る</button>
 </section>
 
-<div class="footer">VEIL FILE / A GAME OF TRUST &amp; DECEPTION<br>v2.1.3</div>
+<div class="footer">VEIL FILE / A GAME OF TRUST &amp; DECEPTION<br>v2.1.4</div>
 </main>
 
 <script>
@@ -1554,7 +1555,7 @@ function renderHome(){
   }).join(""):'<div class="empty-state">メンバーがいません。<br>「メンバーを追加する」から今回のメンバーを入れてください。</div>';
   $("homeMembersBtn").innerHTML=members.length===0
     ?'<span class="btn-main">メンバーを追加する</span>'
-    :'<span class="btn-main">メンバーを編集</span><span class="btn-sub">追加・離脱・復帰</span>';
+    :'<span class="btn-main">メンバーを編集</span><span class="btn-sub">追加・離脱・復帰・削除</span>';
   if(cur){
     $("homeSessionInfo").innerHTML=isEmptySession(cur)
       ?"<b>NEW SESSION</b> ／ 新しいセッションです。メンバーを追加して始めてください。"
@@ -1590,7 +1591,9 @@ function renderMembers(){
   $("activeMembers").innerHTML=act.length?act.map(function(m,i){
     return '<div class="member-row"><div class="member-main"><span class="pno mono" style="color:var(--dim);font-size:11px">'+pad(i+1)+'</span>'
       +'<input maxlength="20" value="'+esc(m.name)+'" onchange="renameMember(\''+m.id+'\',this.value)" aria-label="メンバー名">'
-      +'<button class="small-btn danger" type="button" onclick="leaveMember(\''+m.id+'\')">離脱</button></div></div>';
+      +'<button class="small-btn danger" type="button" onclick="leaveMember(\''+m.id+'\')">離脱</button>'
+      +(memberHasPlayed(m.id)?"":'<button class="small-btn danger" type="button" onclick="deleteMember(\''+m.id+'\')">削除</button>')
+      +'</div></div>';
   }).join(""):'<div class="empty-state">現在のメンバーはいません。</div>';
   var warn=$("memberWarn");
   if(act.length<3){
@@ -1598,19 +1601,93 @@ function renderMembers(){
     warn.classList.remove("hidden");
   }else warn.classList.add("hidden");
   $("inactiveMembers").innerHTML=inact.length?inact.map(function(m){
-    return '<div class="member-row"><div class="member-main"><span class="mname">'+esc(m.name)+'</span><span class="tag dim">離脱中</span>'
-      +'<button class="small-btn lime" type="button" '+(act.length>=8?"disabled":"")+' onclick="returnMember(\''+m.id+'\')">復帰</button></div></div>';
+    return '<div class="member-row"><div class="member-main">'
+      +'<input maxlength="20" value="'+esc(m.name)+'" onchange="renameMember(\''+m.id+'\',this.value)" aria-label="メンバー名">'
+      +'<span class="tag dim">離脱中</span>'
+      +'<button class="small-btn lime" type="button" '+(act.length>=8?"disabled":"")+' onclick="returnMember(\''+m.id+'\')">復帰</button>'
+      +(memberHasPlayed(m.id)?"":'<button class="small-btn danger" type="button" onclick="deleteMember(\''+m.id+'\')">削除</button>')
+      +'</div></div>';
   }).join(""):'<div class="empty-state">離脱中のメンバーはいません。</div>';
   $("addMemberBtn").disabled=act.length>=8;
   $("addNote").textContent=act.length>=8
     ?"上限の8人に達しています。追加するには誰か離脱してください。"
     :"途中参加者は0点からスタートします。同名でも別人として区別されます。";
 }
+/* このセッションで一度でもゲームに参加したか（対戦記録にIDが残っているか）。
+   進行中のゲームに参加している場合も、再開して記録される可能性があるため削除不可にする。 */
+function memberHasPlayed(id){
+  var cur=currentSession();
+  if(cur&&(cur.games||[]).some(function(g){
+    return (g.playerIds||[]).indexOf(id)>=0
+      ||g.masterId===id||g.insiderId===id||g.decoyId===id
+      ||(g.names&&Object.prototype.hasOwnProperty.call(g.names,id));
+  }))return true;
+  if(pendingProgress&&Array.isArray(pendingProgress.playerIds)
+    &&pendingProgress.playerIds.indexOf(id)>=0)return true;
+  return false;
+}
+/* 改名を全セッションへ反映する。対戦記録の名前スナップショット（games[].names）も
+   書き換えるので、履歴・ランキング・PNG・書き出しJSONのすべてが新しい名前になる。
+   同じメンバーIDが過去セッションにもあれば、そちらも合わせて更新する。 */
+function applyRenameEverywhere(id,nm){
+  if(sessionsData){
+    sessionsData.sessions.forEach(function(sess){
+      (sess.members||[]).forEach(function(m){if(m.id===id)m.name=nm});
+      (sess.games||[]).forEach(function(g){
+        if(g.names&&Object.prototype.hasOwnProperty.call(g.names,id))g.names[id]=nm;
+      });
+    });
+  }
+  /* 表示中の結果・進行中ゲームの名前も揃える */
+  playerIds.forEach(function(pid,i){if(pid===id)names[i]=nm});
+  if(pendingProgress&&Array.isArray(pendingProgress.playerIds)){
+    var touched=false;
+    pendingProgress.playerIds.forEach(function(pid,i){
+      if(pid===id&&pendingProgress.names){pendingProgress.names[i]=nm;touched=true}
+    });
+    if(touched)store(PROGRESS_KEY,pendingProgress);
+  }
+  refreshResultNames();
+}
+/* メンバー編集から戻ったときに、発表済みの結果画面が古い名前のままにならないよう描き直す */
+function refreshResultNames(){
+  if(!names.length||insider<0||insider>=names.length)return;
+  if(insiderRevealed){
+    $("insiderName").textContent=names[insider];
+    if(decoy>=0&&!$("decoyReveal").classList.contains("hidden"))
+      $("decoyReveal").innerHTML=decoyRevealHtml(names[decoy]);
+    $("resultText").textContent=resultIdentified
+      ?"最多票は "+names[insider]+"（"+resultMax+"票）。MOLEを摘発した。"
+      :(resultTop.length>1
+        ?"最多票が同数（"+resultMax+"票）で、特定できなかった。MOLE"+(decoy>=0?"とDECOY":"")+"の逃げ切りです。"
+        :"最多票は "+names[resultTop[0]]+"（"+resultMax+"票）。MOLEは闇に消えた。"+(decoy>=0&&resultTop[0]===decoy?"DECOYが疑いを引き受け、MOLEをかばい切りました。":""));
+    $("resultPoints").innerHTML=pointsHtml(resultPts);
+    renderBallotSummary(true);
+    animateVoteBars();
+    renderBallotDetail();
+  }
+  if(!$("soloStamp").classList.contains("hidden")){
+    $("soloInsider").textContent=names[insider];
+    if(decoy>=0&&!$("soloDecoy").classList.contains("hidden"))
+      $("soloDecoy").innerHTML=decoyRevealHtml(names[decoy]);
+    $("soloPoints").innerHTML=pointsHtml(lastPoints);
+  }
+}
 function renameMember(id,val){
   var m=memberById(id);if(!m)return;
   var nm=String(val||"").trim();
-  if(nm)m.name=nm;
+  if(nm){m.name=nm;applyRenameEverywhere(id,nm)}
   saveMembers();renderMembers();renderHome();renderSetup();
+}
+/* 間違って追加した未参加メンバーだけ削除できる。参加済みは記録を守るため削除不可。 */
+function deleteMember(id){
+  var m=memberById(id);if(!m||memberHasPlayed(id))return;
+  confirmDialog("「"+m.name+"」をメンバーから削除しますか？まだゲームに参加していないため、点数や履歴への影響はありません。","削除する",function(){
+    if(memberHasPlayed(id))return;
+    members=members.filter(function(x){return x.id!==id});
+    saveMembers();sfx("click");vibrate(15);
+    renderMembers();renderHome();renderSetup();
+  });
 }
 function leaveMember(id){
   var m=memberById(id);if(!m)return;
@@ -1966,7 +2043,7 @@ function exportStatsPng(){
     ctx.fillStyle="#ff4d3d";
     ctx.beginPath();ctx.arc(M+9,96,9,0,Math.PI*2);ctx.fill();
     text("VEIL FILE",M+34,106,"700 30px "+MONO,"#eef2e6");
-    text("v2.1.3",W-M,106,"26px "+MONO,"#93a392","right");
+    text("v2.1.4",W-M,106,"26px "+MONO,"#93a392","right");
     text("セッション成績",M,196,"900 78px "+SANS,"#eef2e6");
     text("VEIL FILE / SESSION RESULTS",M,244,"700 24px "+MONO,"#c7f36b");
     var y=306;
@@ -2073,7 +2150,7 @@ function exportBackup(){
     if(!sessionsData)throw new Error("no data");
     var now=new Date();
     var data={
-      app:"VEIL FILE",type:"veil-file-backup",version:1,appVersion:"2.1.2",
+      app:"VEIL FILE",type:"veil-file-backup",version:1,appVersion:"2.1.4",
       exportedAt:now.toISOString(),
       settings:{difficulty:difficulty,sound:soundOn,revealBallots:revealBallots,useDecoy:useDecoy},
       sessionsData:JSON.parse(JSON.stringify(sessionsData))
